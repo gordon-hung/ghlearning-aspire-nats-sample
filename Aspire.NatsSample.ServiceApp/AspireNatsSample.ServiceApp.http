@@ -1,6 +1,5 @@
-@AspireNatsSample.ServiceApp_HostAddress = http://localhost:5236
+@HostAddress = http://localhost:5236
 
-GET {{AspireNatsSample.ServiceApp_HostAddress}}/weatherforecast/
+### Host information
+GET {{HostAddress}}/info
 Accept: application/json
-
-###

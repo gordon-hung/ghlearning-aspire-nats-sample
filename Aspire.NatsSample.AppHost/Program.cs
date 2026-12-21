@@ -1,10 +1,8 @@
-﻿using NATS.Client.Hosting;
-
-var builder = DistributedApplication.CreateBuilder(args);
+﻿var builder = DistributedApplication.CreateBuilder(args);
 
 var nats = builder.AddNats("Nats");
-builder.AddProject<Projects.Aspire_NatsSample_ServiceApp>("aspirenatssample-serviceapp").WithReference(nats);
+builder.AddDotnetProject("aspirenatssample-serviceapp", "../Aspire.NatsSample.ServiceApp/Aspire.NatsSample.ServiceApp.csproj").WithReference(nats);
 
-builder.AddProject<Projects.Aspire_NatsSample_ClientApp>("aspirenatssample-clientapp").WithReference(nats);
+builder.AddDotnetProject("aspirenatssample-clientapp", "../Aspire.NatsSample.ClientApp/Aspire.NatsSample.ClientApp.csproj").WithReference(nats);
 
 builder.Build().Run();

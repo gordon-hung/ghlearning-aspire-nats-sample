@@ -11,7 +11,7 @@ public class NatsBroadcastBackgroundService(
 {
 	protected override async Task ExecuteAsync(CancellationToken stoppingToken)
 	{
-		await foreach (var msg in connection.SubscribeAsync<ReadOnlyMemory<byte>>(subject: subject, string.IsNullOrEmpty(group) ? null : group, cancellationToken: stoppingToken))
+		await foreach (var msg in connection.SubscribeAsync<ReadOnlyMemory<byte>>(subject: subject, string.IsNullOrEmpty(group) ? null : group, cancellationToken: stoppingToken).ConfigureAwait(false))
 		{
 			var data = new
 			{

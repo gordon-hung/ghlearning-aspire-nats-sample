@@ -1,6 +1,5 @@
 ﻿using Aspire.NatsSample.ServiceApp.Services;
 
-using NATS.Client;
 using NATS.Client.Core;
 
 var builder = WebApplication.CreateBuilder(args);

@@ -1,6 +1,23 @@
-@AspireNatsSample.ClientApp_HostAddress = http://localhost:5127
+@HostAddress = http://localhost:5127
 
-GET {{AspireNatsSample.ClientApp_HostAddress}}/weatherforecast/
+### Publish to aspire.nats.sample.publish (fan-out to every plain subscriber)
+POST {{HostAddress}}/publish
+Content-Type: application/json
+
+"publish"
+
+### Publish to aspire.nats.sample.group (one subscriber per queue group)
+POST {{HostAddress}}/group
+Content-Type: application/json
+
+"group"
+
+### Request/reply on aspire.nats.sample.reply
+POST {{HostAddress}}/request
+Content-Type: application/json
+
+"request"
+
+### Host information
+GET {{HostAddress}}/info
 Accept: application/json
-
-###

@@ -1,5 +1,4 @@
 ﻿using System;
-using NATS.Client;
 using NATS.Client.Core;
 
 var builder = WebApplication.CreateBuilder(args);
